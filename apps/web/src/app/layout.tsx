@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -12,12 +13,15 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   // Android Chrome: shrink the layout when the on-screen keyboard opens, so the Advisor's message
   // box stays above it. iOS Safari ignores this and scrolls the page instead.
+  themeColor: "#544af7",
   interactiveWidget: "resizes-content",
 };
 
 export const metadata: Metadata = {
   title: { default: "FinVantage", template: "%s | FinVantage" },
   description: "Know what a purchase does to your goals, before you buy.",
+  appleWebApp: { capable: true, title: "FinVantage", statusBarStyle: "default" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 /** Shared by the landing page and the dashboard. The dashboard's sidebar lives in `(app)/layout.tsx`. */
@@ -37,6 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>{children}</ThemeProvider>
+        <RegisterServiceWorker />
       </body>
     </html>
   );
