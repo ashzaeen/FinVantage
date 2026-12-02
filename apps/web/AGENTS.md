@@ -90,3 +90,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Installable app (PWA)
+
+`src/app/manifest.ts` (start at `/app`, standalone, accent `#544af7`), icons in `public/icons` (regenerate from the logo with `node scripts/make-icons.mjs`), and `public/sw.js`, registered in production by `RegisterServiceWorker`. The worker only serves `public/offline.html` when a page load fails. It never caches pages or API data, so figures are never stale. Chrome on Android offers Install App on HTTPS (Vercel) only, not on plain `http://` LAN addresses.
